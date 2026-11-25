@@ -10,7 +10,7 @@ class Cuisine(models.Model):
         return self.name
 
 
-
+ 
 class Restaurant(models.Model):
     name=models.CharField(max_length=20)
     location=models.CharField(max_length=20)
