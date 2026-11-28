@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Categories — TaskFlow{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Categories</h1>
+    <p class="text-muted mb-0">Group your tasks into color-coded projects and areas of life.</p>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- Create Category Panel -->
+  <div class="col-lg-4">
+    <div class="saas-card p-4">
+      <h2 class="h5 fw-bold mb-3">Create Category</h2>
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label for="{{ form.name.id_for_label }}" class="form-label small fw-semibold">Category Name</label>
+          {{ form.name }}
+          {% for error in form.name.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label for="{{ form.color.id_for_label }}" class="form-label small fw-semibold">Badge Color</label>
+          <div class="d-flex align-items-center gap-2">
+            {{ form.color }}
+            <div class="d-flex flex-wrap gap-1">
+              {% for hex, label in color_presets %}
+                <button
+                  type="button"
+                  class="btn btn-sm p-0 rounded-circle border js-color-swatch"
+                  style="width:24px;height:24px;background-color:{{ hex }};"
+                  data-color="{{ hex }}"
+                  title="{{ label }}"
+                  aria-label="Choose {{ label }}"
+                ></button>
+              {% endfor %}
+            </div>
+          </div>
+          {% for error in form.color.errors %}
+            <div class="text-danger small mt-1">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="fa-solid fa-plus me-1"></i> Add Category
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category List -->
+  <div class="col-lg-8">
+    {% if categories %}
+      <div class="row row-cols-1 row-cols-sm-2 g-3">
+        {% for category in categories %}
+          <div class="col">
+            <div class="saas-card saas-card-hover p-4 h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="category-dot" style="width:14px;height:14px;background-color:{{ category.color }};"></span>
+                    <h3 class="h5 fw-bold mb-0">{{ category.name }}</h3>
+                  </div>
+                  <div class="d-flex gap-1">
+                    <a href="{% url 'tasks:category_update' category.pk %}" class="icon-btn" title="Edit category" aria-label="Edit {{ category.name }}">
+                      <i class="fa-regular fa-pen-to-square"></i>
+                    </a>
+                    <a
+                      href="{% url 'tasks:category_delete' category.pk %}"
+                      class="icon-btn icon-btn-danger"
+                      title="Delete category"
+                      aria-label="Delete {{ category.name }}"
+                      data-delete-trigger
+                      data-delete-url="{% url 'tasks:category_delete' category.pk %}"
+                      data-delete-name="{{ category.name }}"
+                      data-delete-hint="Tasks in this category will stay in your workspace as uncategorized."
+                    >
+                      <i class="fa-regular fa-trash-can"></i>
+                    </a>
+                  </div>
+                </div>
+
+                <p class="text-muted small mb-3">
+                  {{ category.task_count }} task{{ category.task_count|pluralize }}
+                  · {{ category.completed_count }} completed
+                </p>
+              </div>
+
+              <div class="d-flex gap-2">
+                <a href="{% url 'tasks:task_list' %}?category={{ category.pk }}" class="btn btn-sm btn-soft-primary flex-grow-1">
+                  View Tasks
+                </a>
+                <a href="{% url 'tasks:task_create' %}?category={{ category.pk }}" class="btn btn-sm btn-outline-secondary" title="Add task to {{ category.name }}">
+                  <i class="fa-solid fa-plus"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="saas-card">
+        {% include "tasks/partials/_empty_state.html" with empty_title="No categories yet" empty_message="Create categories like Work, Personal, Education, Shopping, or Health to keep tasks organized." %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

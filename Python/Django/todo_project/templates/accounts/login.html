@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — TaskFlow{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card mx-auto">
+  <div class="text-center mb-4">
+    <span class="brand-icon mx-auto mb-3" style="width:46px;height:46px;font-size:1.25rem;">
+      <i class="fa-solid fa-check-double"></i>
+    </span>
+    <h1 class="h4 fw-bold mb-1">Welcome back</h1>
+    <p class="text-muted small mb-0">Sign in to access your TaskFlow workspace.</p>
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2 small rounded-3">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="mb-3">
+      <label for="{{ form.username.id_for_label }}" class="form-label fw-semibold small">Username</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}
+        <div class="text-danger small mt-1">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="mb-3">
+      <label for="{{ form.password.id_for_label }}" class="form-label fw-semibold small">Password</label>
+      {{ form.password }}
+      {% for error in form.password.errors %}
+        <div class="text-danger small mt-1">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <div class="form-check">
+        {{ form.remember_me }}
+        <label class="form-check-label small text-muted" for="{{ form.remember_me.id_for_label }}">
+          Keep me signed in
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 py-2">
+      Sign In
+    </button>
+  </form>
+
+  <p class="text-center text-muted small mt-4 mb-0">
+    New to TaskFlow?
+    <a href="{% url 'accounts:register' %}" class="fw-semibold">Create an account</a>
+  </p>
+</div>
+{% endblock %}

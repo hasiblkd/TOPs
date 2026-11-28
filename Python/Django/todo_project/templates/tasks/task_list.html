@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} — TaskFlow{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">{{ page_title }}</h1>
+    <p class="text-muted mb-0">{{ page_subtitle }}</p>
+  </div>
+  <a href="{% url 'tasks:task_create' %}{% if scope == 'today' %}?due_date=today{% endif %}" class="btn btn-primary">
+    <i class="fa-solid fa-plus me-1"></i> New Task
+  </a>
+</div>
+
+<!-- Progress Strip -->
+<div class="saas-card p-3 px-4 mb-4">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+    <span class="small fw-semibold text-muted">
+      Workspace Progress:
+      <span class="text-dark" data-stat="completed_tasks">{{ stats.completed_tasks }}</span> /
+      <span class="text-dark" data-stat="total_tasks">{{ stats.total_tasks }}</span> completed
+    </span>
+    <span class="small fw-bold text-primary" data-stat="completion_rate">{{ stats.completion_rate }}%</span>
+  </div>
+  <div class="progress progress-saas" style="height: 8px;">
+    <div
+      class="progress-bar"
+      role="progressbar"
+      style="width: {{ stats.completion_rate }}%;"
+      aria-valuenow="{{ stats.completion_rate }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      data-stat-bar="completion_rate"
+    ></div>
+  </div>
+</div>
+
+<!-- Filter, Search, and Sort Toolbar -->
+<div class="saas-card p-3 p-md-4 mb-4">
+  <form method="get" action="" class="row g-2 g-md-3 align-items-end">
+    <div class="col-12 col-md-4 col-lg-3">
+      <label for="filterSearch" class="form-label small fw-semibold text-muted mb-1">Search</label>
+      <input
+        id="filterSearch"
+        type="search"
+        name="q"
+        value="{{ search_query }}"
+        class="form-control"
+        placeholder="Search by title or notes..."
+      >
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="filterStatus" class="form-label small fw-semibold text-muted mb-1">Status</label>
+      <select id="filterStatus" name="status" class="form-select">
+        <option value="">All Statuses</option>
+        {% for val, label in status_choices %}
+          <option value="{{ val }}" {% if status_filter == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="filterPriority" class="form-label small fw-semibold text-muted mb-1">Priority</label>
+      <select id="filterPriority" name="priority" class="form-select">
+        <option value="">All Priorities</option>
+        {% for val, label in priority_choices %}
+          <option value="{{ val }}" {% if priority_filter == val %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="filterCategory" class="form-label small fw-semibold text-muted mb-1">Category</label>
+      <select id="filterCategory" name="category" class="form-select">
+        <option value="">All Categories</option>
+        <option value="none" {% if category_filter == 'none' %}selected{% endif %}>Uncategorized</option>
+        {% for cat in categories %}
+          <option value="{{ cat.pk }}" {% if category_filter == cat.pk|stringformat:"s" %}selected{% endif %}>
+            {{ cat.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+      <label for="filterSort" class="form-label small fw-semibold text-muted mb-1">Sort By</label>
+      <select id="filterSort" name="sort" class="form-select">
+        {% for key, meta in sort_options.items %}
+          <option value="{{ key }}" {% if sort_key == key %}selected{% endif %}>{{ meta.0 }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-12 col-md-4 col-lg-1 d-flex gap-2">
+      <button type="submit" class="btn btn-primary w-100" title="Apply filters">
+        <i class="fa-solid fa-sliders"></i>
+      </button>
+      {% if has_active_filters %}
+        <a href="{{ request.path }}" class="btn btn-outline-secondary" title="Reset filters">
+          <i class="fa-solid fa-rotate-left"></i>
+        </a>
+      {% endif %}
+    </div>
+
+    {% if overdue_filter == '1' %}
+      <input type="hidden" name="overdue" value="1">
+    {% endif %}
+  </form>
+</div>
+
+<!-- Task List -->
+{% if tasks %}
+  <div class="d-flex flex-column gap-2 mb-4">
+    {% for task in tasks %}
+      {% include "tasks/partials/_task_item.html" with task=task show_priority_control=True priority_choices=priority_choices %}
+    {% endfor %}
+  </div>
+
+  <!-- Pagination -->
+  {% if page_obj.has_other_pages %}
+    <nav aria-label="Task pagination" class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <span class="small text-muted">
+        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} tasks
+      </span>
+      <ul class="pagination pagination-sm mb-0">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}">
+              <i class="fa-solid fa-chevron-left"></i>
+            </a>
+          </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+          {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+            <li class="page-item">
+              <a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ num }}">{{ num }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}">
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="saas-card">
+    {% url 'tasks:task_create' as create_url %}
+    {% if has_active_filters %}
+      {% include "tasks/partials/_empty_state.html" with empty_title="No matching tasks" empty_message="Try clearing your search or adjusting the status, priority, or category filters." empty_cta_url=request.path empty_cta_label="Clear All Filters" %}
+    {% else %}
+      {% include "tasks/partials/_empty_state.html" with empty_title="No tasks yet" empty_message="Start by creating a task with a category, priority, and due date." empty_cta_url=create_url empty_cta_label="Create Your First Task" %}
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

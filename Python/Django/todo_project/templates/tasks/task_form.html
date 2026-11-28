@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}{% if is_edit %}Edit Task{% else %}Add Task{% endif %} — TaskFlow{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <a href="{% if is_edit %}{% url 'tasks:task_detail' task.pk %}{% else %}{% url 'tasks:task_list' %}{% endif %}" class="small text-muted fw-semibold">
+    <i class="fa-solid fa-arrow-left me-1"></i> Back
+  </a>
+  <h1 class="h3 fw-bold mt-2 mb-1">
+    {% if is_edit %}Edit Task{% else %}Create New Task{% endif %}
+  </h1>
+  <p class="text-muted mb-0">
+    {% if is_edit %}Update details, schedule, or priority for this task.{% else %}Add a new task to stay on top of your goals.{% endif %}
+  </p>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="saas-card p-4 p-md-5">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2 small rounded-3">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold small">Task Title *</label>
+            {{ form.title }}
+            {% for error in form.title.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-12">
+            <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold small">Description</label>
+            {{ form.description }}
+            {% for error in form.description.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-md-4">
+            <label for="{{ form.category.id_for_label }}" class="form-label fw-semibold small">Category</label>
+            {{ form.category }}
+            {% for error in form.category.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-md-4">
+            <label for="{{ form.priority.id_for_label }}" class="form-label fw-semibold small">Priority</label>
+            {{ form.priority }}
+            {% for error in form.priority.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-md-4">
+            <label for="{{ form.status.id_for_label }}" class="form-label fw-semibold small">Status</label>
+            {{ form.status }}
+            {% for error in form.status.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-md-6">
+            <label for="{{ form.due_date.id_for_label }}" class="form-label fw-semibold small">Due Date</label>
+            {{ form.due_date }}
+            {% for error in form.due_date.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-md-6">
+            <label for="{{ form.due_time.id_for_label }}" class="form-label fw-semibold small">Due Time (optional)</label>
+            {{ form.due_time }}
+            {% for error in form.due_time.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="col-12 d-flex flex-wrap gap-2 pt-3 border-top mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="fa-solid fa-check me-1"></i>
+              {% if is_edit %}Save Changes{% else %}Create Task{% endif %}
+            </button>
+            <a href="{% if is_edit %}{% url 'tasks:task_detail' task.pk %}{% else %}{% url 'tasks:task_list' %}{% endif %}" class="btn btn-outline-secondary">
+              Cancel
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

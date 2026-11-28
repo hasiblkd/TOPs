@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — TaskFlow{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">
+      {{ greeting }}, {{ user.first_name|default:user.username }}!
+    </h1>
+    <p class="text-muted mb-0">
+      <i class="fa-regular fa-calendar me-1"></i>
+      {{ today_date|date:"l, F j, Y" }} · Here is your productivity overview.
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'tasks:task_list' %}" class="btn btn-outline-secondary">
+      View All Tasks
+    </a>
+    <a href="{% url 'tasks:task_create' %}" class="btn btn-primary">
+      <i class="fa-solid fa-plus me-1"></i> New Task
+    </a>
+  </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5 g-3 mb-4">
+  <div class="col">
+    <a href="{% url 'tasks:task_list' %}" class="text-decoration-none">
+      <div class="saas-card saas-card-hover stat-card h-100">
+        <div>
+          <div class="stat-label">Total Tasks</div>
+          <div class="stat-value" data-stat="total_tasks">{{ stats.total_tasks }}</div>
+        </div>
+        <span class="stat-icon stat-icon-primary">
+          <i class="fa-solid fa-layer-group"></i>
+        </span>
+      </div>
+    </a>
+  </div>
+
+  <div class="col">
+    <a href="{% url 'tasks:task_list' %}?status=pending" class="text-decoration-none">
+      <div class="saas-card saas-card-hover stat-card h-100">
+        <div>
+          <div class="stat-label">Pending Tasks</div>
+          <div class="stat-value" data-stat="pending_tasks">{{ stats.pending_tasks }}</div>
+        </div>
+        <span class="stat-icon stat-icon-warning">
+          <i class="fa-regular fa-hourglass-half"></i>
+        </span>
+      </div>
+    </a>
+  </div>
+
+  <div class="col">
+    <a href="{% url 'tasks:completed' %}" class="text-decoration-none">
+      <div class="saas-card saas-card-hover stat-card h-100">
+        <div>
+          <div class="stat-label">Completed Tasks</div>
+          <div class="stat-value" data-stat="completed_tasks">{{ stats.completed_tasks }}</div>
+        </div>
+        <span class="stat-icon stat-icon-success">
+          <i class="fa-regular fa-circle-check"></i>
+        </span>
+      </div>
+    </a>
+  </div>
+
+  <div class="col">
+    <a href="{% url 'tasks:task_list' %}?overdue=1" class="text-decoration-none">
+      <div class="saas-card saas-card-hover stat-card h-100">
+        <div>
+          <div class="stat-label">Overdue Tasks</div>
+          <div class="stat-value {% if stats.overdue_tasks %}text-danger{% endif %}" data-stat="overdue_tasks">{{ stats.overdue_tasks }}</div>
+        </div>
+        <span class="stat-icon stat-icon-danger">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </span>
+      </div>
+    </a>
+  </div>
+
+  <div class="col">
+    <a href="{% url 'tasks:my_day' %}" class="text-decoration-none">
+      <div class="saas-card saas-card-hover stat-card h-100">
+        <div>
+          <div class="stat-label">Today's Tasks</div>
+          <div class="stat-value" data-stat="today_tasks">{{ stats.today_tasks }}</div>
+        </div>
+        <span class="stat-icon stat-icon-info">
+          <i class="fa-regular fa-sun"></i>
+        </span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- Task Completion Progress Card -->
+<div class="saas-card p-4 mb-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+    <div>
+      <h2 class="h6 fw-bold mb-0">Overall Completion Progress</h2>
+      <p class="text-muted small mb-0">
+        <span data-stat="completed_tasks">{{ stats.completed_tasks }}</span> of
+        <span data-stat="total_tasks">{{ stats.total_tasks }}</span> tasks completed
+        {% if stats.in_progress_tasks %} · {{ stats.in_progress_tasks }} in progress{% endif %}
+      </p>
+    </div>
+    <span class="fw-bold text-primary fs-5" data-stat="completion_rate">{{ stats.completion_rate }}%</span>
+  </div>
+  <div class="progress progress-saas">
+    <div
+      class="progress-bar"
+      role="progressbar"
+      style="width: {{ stats.completion_rate }}%;"
+      aria-valuenow="{{ stats.completion_rate }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      data-stat-bar="completion_rate"
+    ></div>
+  </div>
+</div>
+
+{% if overdue_tasks_list %}
+  <div class="saas-card p-4 mb-4 border-danger-subtle">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="stat-icon stat-icon-danger" style="width:34px;height:34px;font-size:0.9rem;">
+          <i class="fa-solid fa-bell"></i>
+        </span>
+        <div>
+          <h2 class="h5 fw-bold mb-0 text-danger">Overdue Attention Needed</h2>
+          <p class="text-muted small mb-0">Tasks past their scheduled due date or time.</p>
+        </div>
+      </div>
+      <a href="{% url 'tasks:task_list' %}?overdue=1" class="btn btn-sm btn-outline-danger">
+        View All Overdue
+      </a>
+    </div>
+    <div class="d-flex flex-column gap-2">
+      {% for task in overdue_tasks_list %}
+        {% include "tasks/partials/_task_item.html" with task=task show_priority_control=False %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+<div class="row g-4">
+  <!-- Today's Tasks Section -->
+  <div class="col-lg-6">
+    <div class="saas-card p-4 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h2 class="h5 fw-bold mb-0">Today's Tasks</h2>
+          <p class="text-muted small mb-0">Your schedule for today.</p>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="{% url 'tasks:task_create' %}?due_date=today" class="btn btn-sm btn-soft-primary">
+            <i class="fa-solid fa-plus"></i> Add
+          </a>
+          <a href="{% url 'tasks:my_day' %}" class="btn btn-sm btn-outline-secondary">
+            See All
+          </a>
+        </div>
+      </div>
+
+      {% if today_tasks_list %}
+        <div class="d-flex flex-column gap-2">
+          {% for task in today_tasks_list %}
+            {% include "tasks/partials/_task_item.html" with task=task show_priority_control=False %}
+          {% endfor %}
+        </div>
+      {% else %}
+        {% url 'tasks:task_create' as create_url %}
+        {% include "tasks/partials/_empty_state.html" with empty_title="Nothing due today" empty_message="Enjoy a clear day or schedule a task for today." empty_cta_url=create_url|add:"?due_date=today" empty_cta_label="Add Today's Task" %}
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Upcoming Tasks Section -->
+  <div class="col-lg-6">
+    <div class="saas-card p-4 h-100">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <h2 class="h5 fw-bold mb-0">Upcoming Tasks</h2>
+          <p class="text-muted small mb-0">Next deadlines on your horizon.</p>
+        </div>
+        <a href="{% url 'tasks:upcoming' %}" class="btn btn-sm btn-outline-secondary">
+          See All
+        </a>
+      </div>
+
+      {% if upcoming_tasks_list %}
+        <div class="d-flex flex-column gap-2">
+          {% for task in upcoming_tasks_list %}
+            {% include "tasks/partials/_task_item.html" with task=task show_priority_control=False %}
+          {% endfor %}
+        </div>
+      {% else %}
+        {% url 'tasks:task_create' as create_url %}
+        {% include "tasks/partials/_empty_state.html" with empty_title="No upcoming tasks" empty_message="Plan ahead by assigning due dates to your upcoming work." empty_cta_url=create_url empty_cta_label="Schedule Task" %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<!-- Categories Strip -->
+<div class="saas-card p-4 mt-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <div>
+      <h2 class="h5 fw-bold mb-0">Categories</h2>
+      <p class="text-muted small mb-0">Filter tasks quickly by workspace area.</p>
+    </div>
+    <a href="{% url 'tasks:category_list' %}" class="btn btn-sm btn-outline-secondary">
+      Manage Categories
+    </a>
+  </div>
+  {% if categories %}
+    <div class="d-flex flex-wrap gap-2">
+      {% for category in categories %}
+        <a
+          href="{% url 'tasks:task_list' %}?category={{ category.pk }}"
+          class="btn btn-sm bg-light border rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 text-dark"
+        >
+          <span class="category-dot" style="background-color: {{ category.color }};"></span>
+          <span class="fw-semibold">{{ category.name }}</span>
+          <span class="badge bg-white text-muted border rounded-pill">{{ category.task_count }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-muted small mb-0">
+      No categories yet. <a href="{% url 'tasks:category_list' %}">Create your first category</a>.
+    </p>
+  {% endif %}
+</div>
+{% endblock %}

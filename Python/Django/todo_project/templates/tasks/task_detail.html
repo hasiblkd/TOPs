@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ task.title }} — TaskFlow{% endblock %}
+
+{% block content %}
+<div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
+  <a href="{% url 'tasks:task_list' %}" class="small text-muted fw-semibold">
+    <i class="fa-solid fa-arrow-left me-1"></i> Back to All Tasks
+  </a>
+  <div class="d-flex gap-2">
+    <a href="{% url 'tasks:task_update' task.pk %}" class="btn btn-outline-secondary btn-sm">
+      <i class="fa-regular fa-pen-to-square me-1"></i> Edit
+    </a>
+    <a
+      href="{% url 'tasks:task_delete' task.pk %}"
+      class="btn btn-outline-danger btn-sm"
+      data-delete-trigger
+      data-delete-url="{% url 'tasks:task_delete' task.pk %}"
+      data-delete-name="{{ task.title }}"
+      data-delete-hint="This task will be permanently deleted."
+    >
+      <i class="fa-regular fa-trash-can me-1"></i> Delete
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="saas-card p-4 p-md-5 {% if task.is_overdue %}border-danger-subtle{% endif %}">
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="pill-badge badge-status-{{ task.status }}">
+          {{ task.get_status_display }}
+        </span>
+        <span class="pill-badge badge-priority-{{ task.priority }}">
+          <i class="fa-solid fa-flag"></i> {{ task.get_priority_display }} Priority
+        </span>
+        {% if task.is_overdue %}
+          <span class="pill-badge badge-overdue">
+            <i class="fa-solid fa-triangle-exclamation"></i> Overdue
+          </span>
+        {% endif %}
+        {% if task.category %}
+          <a href="{% url 'tasks:task_list' %}?category={{ task.category.pk }}" class="pill-badge bg-light border text-dark text-decoration-none">
+            <span class="category-dot" style="background-color: {{ task.category.color }};"></span>
+            {{ task.category.name }}
+          </a>
+        {% endif %}
+      </div>
+
+      <h1 class="h3 fw-bold mb-3 {% if task.status == 'completed' %}text-decoration-line-through text-muted{% endif %}">
+        {{ task.title }}
+      </h1>
+
+      <div class="mb-4">
+        <h2 class="small text-uppercase fw-bold text-muted mb-2">Description</h2>
+        {% if task.description %}
+          <div class="p-3 rounded-3 bg-light text-dark" style="white-space: pre-line;">{{ task.description }}</div>
+        {% else %}
+          <p class="text-muted fst-italic mb-0">No additional description provided for this task.</p>
+        {% endif %}
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+        <form method="post" action="{% url 'tasks:task_toggle' task.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <button type="submit" class="btn {% if task.status == 'completed' %}btn-outline-secondary{% else %}btn-success text-white{% endif %}">
+            <i class="fa-solid {% if task.status == 'completed' %}fa-rotate-left{% else %}fa-check{% endif %} me-1"></i>
+            {% if task.status == 'completed' %}Reopen Task{% else %}Mark as Completed{% endif %}
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'tasks:task_priority' task.pk %}" class="d-inline-flex align-items-center gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <select name="priority" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Change priority">
+            {% for val, label in priority_choices %}
+              <option value="{{ val }}" {% if task.priority == val %}selected{% endif %}>Priority: {{ label }}</option>
+            {% endfor %}
+          </select>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="saas-card p-4">
+      <h2 class="h6 fw-bold mb-3">Task Metadata</h2>
+      <dl class="row mb-0 small g-2">
+        <dt class="col-5 text-muted">Due Date</dt>
+        <dd class="col-7 fw-semibold text-end mb-2">
+          {% if task.due_date %}{{ task.due_date|date:"M d, Y" }}{% else %}Not set{% endif %}
+        </dd>
+
+        <dt class="col-5 text-muted">Due Time</dt>
+        <dd class="col-7 fw-semibold text-end mb-2">
+          {% if task.due_time %}{{ task.due_time|time:"g:i A" }}{% else %}Not set{% endif %}
+        </dd>
+
+        <dt class="col-5 text-muted">Category</dt>
+        <dd class="col-7 fw-semibold text-end mb-2">
+          {% if task.category %}{{ task.category.name }}{% else %}Uncategorized{% endif %}
+        </dd>
+
+        <dt class="col-5 text-muted">Created</dt>
+        <dd class="col-7 text-end mb-2">{{ task.created_at|date:"M d, Y · g:i A" }}</dd>
+
+        <dt class="col-5 text-muted">Last Updated</dt>
+        <dd class="col-7 text-end mb-0">{{ task.updated_at|date:"M d, Y · g:i A" }}</dd>
+      </dl>
+    </div>
+  </div>
+</div>
+{% endblock %}

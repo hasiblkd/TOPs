@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — TaskFlow{% endblock %}
+
+{% block auth_content %}
+<div class="auth-card auth-card-wide mx-auto">
+  <div class="text-center mb-4">
+    <span class="brand-icon mx-auto mb-3" style="width:46px;height:46px;font-size:1.25rem;">
+      <i class="fa-solid fa-check-double"></i>
+    </span>
+    <h1 class="h4 fw-bold mb-1">Create your TaskFlow account</h1>
+    <p class="text-muted small mb-0">Organize your day, hit deadlines, and stay focused.</p>
+  </div>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger py-2 small rounded-3">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="row g-3">
+      <div class="col-sm-6">
+        <label for="{{ form.first_name.id_for_label }}" class="form-label fw-semibold small">First Name</label>
+        {{ form.first_name }}
+        {% for error in form.first_name.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+      <div class="col-sm-6">
+        <label for="{{ form.last_name.id_for_label }}" class="form-label fw-semibold small">Last Name</label>
+        {{ form.last_name }}
+        {% for error in form.last_name.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ form.username.id_for_label }}" class="form-label fw-semibold small">Username</label>
+        {{ form.username }}
+        {% for error in form.username.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold small">Email Address</label>
+        {{ form.email }}
+        {% for error in form.email.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-sm-6">
+        <label for="{{ form.password1.id_for_label }}" class="form-label fw-semibold small">Password</label>
+        {{ form.password1 }}
+        {% for error in form.password1.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-sm-6">
+        <label for="{{ form.password2.id_for_label }}" class="form-label fw-semibold small">Confirm Password</label>
+        {{ form.password2 }}
+        {% for error in form.password2.errors %}
+          <div class="text-danger small mt-1">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="col-12">
+        <div class="p-2 px-3 rounded-3 bg-light text-muted small">
+          <i class="fa-solid fa-shield-halved me-1 text-primary"></i>
+          Use at least 8 characters with a mix of letters and numbers.
+        </div>
+      </div>
+
+      <div class="col-12 pt-1">
+        <button type="submit" class="btn btn-primary w-100 py-2">
+          Create Free Account
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <p class="text-center text-muted small mt-4 mb-0">
+    Already have an account?
+    <a href="{% url 'accounts:login' %}" class="fw-semibold">Sign in</a>
+  </p>
+</div>
+{% endblock %}

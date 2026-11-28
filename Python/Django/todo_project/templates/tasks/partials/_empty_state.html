@@ -1,0 +1,25 @@
+<div class="text-center py-5 px-3">
+  <div class="mx-auto mb-3" style="max-width: 170px;">
+    <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="24" y="20" width="152" height="110" rx="18" fill="#EEF2FF"/>
+      <rect x="42" y="42" width="116" height="20" rx="8" fill="#FFFFFF"/>
+      <circle cx="55" cy="52" r="5" fill="#6366F1"/>
+      <rect x="68" y="49" width="72" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="42" y="72" width="116" height="20" rx="8" fill="#FFFFFF"/>
+      <circle cx="55" cy="82" r="5" fill="#818CF8"/>
+      <rect x="68" y="79" width="58" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="42" y="102" width="116" height="16" rx="8" fill="#FFFFFF" opacity="0.7"/>
+      <circle cx="158" cy="30" r="14" fill="#6366F1"/>
+      <path d="M153 30L156.5 33.5L164 26" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <h3 class="h5 fw-bold text-dark mb-1">{{ empty_title|default:"No tasks found" }}</h3>
+  <p class="text-muted small mx-auto mb-3" style="max-width: 360px;">
+    {{ empty_message|default:"Create your first task to start organizing your day and tracking progress." }}
+  </p>
+  {% if empty_cta_url %}
+    <a href="{{ empty_cta_url }}" class="btn btn-primary btn-sm px-3">
+      <i class="fa-solid fa-plus me-1"></i> {{ empty_cta_label|default:"Create Task" }}
+    </a>
+  {% endif %}
+</div>

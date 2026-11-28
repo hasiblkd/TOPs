@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Category — TaskFlow{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+  <div class="col-md-6">
+    <div class="saas-card p-4 p-md-5 text-center">
+      <span class="stat-icon stat-icon-danger mx-auto mb-3" style="width:54px;height:54px;font-size:1.35rem;">
+        <i class="fa-solid fa-tags"></i>
+      </span>
+      <h1 class="h4 fw-bold mb-2">Delete category "{{ category.name }}"?</h1>
+      <p class="text-muted small mb-4">
+        Your existing tasks will not be deleted — they will simply become uncategorized.
+      </p>
+      <form method="post" class="d-flex justify-content-center gap-2">
+        {% csrf_token %}
+        <a href="{% url 'tasks:category_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-danger px-4">Delete Category</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

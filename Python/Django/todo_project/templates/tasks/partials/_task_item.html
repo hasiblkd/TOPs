@@ -1,0 +1,102 @@
+<div class="task-item {% if task.status == 'completed' %}task-completed{% endif %} {% if task.is_overdue %}task-overdue{% endif %}">
+  <div class="d-flex align-items-start gap-3 flex-grow-1 min-w-0">
+    <form method="post" action="{% url 'tasks:task_toggle' task.pk %}" class="js-task-toggle-form">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button
+        type="submit"
+        class="task-toggle-btn {% if task.status == 'completed' %}is-completed{% endif %}"
+        aria-label="{% if task.status == 'completed' %}Mark task as pending{% else %}Mark task as completed{% endif %}"
+        title="Toggle completion"
+      >
+        <i class="fa-solid fa-check"></i>
+      </button>
+    </form>
+
+    <div class="min-w-0 flex-grow-1">
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{% url 'tasks:task_detail' task.pk %}" class="task-title-link text-truncate">
+          {{ task.title }}
+        </a>
+        <span class="pill-badge badge-overdue js-overdue-badge {% if not task.is_overdue %}d-none{% endif %}">
+          <i class="fa-solid fa-clock"></i> Overdue
+        </span>
+      </div>
+
+      {% if task.description %}
+        <p class="text-muted small mb-0 mt-1 text-truncate" style="max-width: 640px;">
+          {{ task.description }}
+        </p>
+      {% endif %}
+
+      <div class="task-meta">
+        <span class="pill-badge js-status-badge badge-status-{{ task.status }}">
+          {{ task.get_status_display }}
+        </span>
+
+        {% if show_priority_control %}
+          <form method="post" action="{% url 'tasks:task_priority' task.pk %}" class="d-inline-flex align-items-center">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select
+              name="priority"
+              class="priority-inline-select js-priority-select"
+              aria-label="Change priority for {{ task.title }}"
+              title="Quick change priority"
+            >
+              {% for value, label in priority_choices %}
+                <option value="{{ value }}" {% if task.priority == value %}selected{% endif %}>
+                  {{ label }} Priority
+                </option>
+              {% endfor %}
+            </select>
+          </form>
+        {% else %}
+          <span class="pill-badge badge-priority-{{ task.priority }}">
+            <i class="fa-solid fa-flag"></i> {{ task.get_priority_display }}
+          </span>
+        {% endif %}
+
+        {% if task.category %}
+          <a
+            href="{% url 'tasks:task_list' %}?category={{ task.category.pk }}"
+            class="pill-badge text-decoration-none"
+            style="background: #F8FAFC; border: 1px solid #E2E8F0; color: #334155;"
+          >
+            <span class="category-dot" style="background-color: {{ task.category.color }};"></span>
+            {{ task.category.name }}
+          </a>
+        {% endif %}
+
+        {% if task.due_date %}
+          <span class="pill-badge {% if task.is_overdue %}text-danger bg-danger-subtle{% else %}text-muted bg-light{% endif %}">
+            <i class="fa-regular fa-calendar"></i>
+            {{ task.due_date|date:"M d, Y" }}
+            {% if task.due_time %}· {{ task.due_time|time:"g:i A" }}{% endif %}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="task-actions">
+    <a href="{% url 'tasks:task_detail' task.pk %}" class="icon-btn" title="View details" aria-label="View details">
+      <i class="fa-regular fa-eye"></i>
+    </a>
+    <a href="{% url 'tasks:task_update' task.pk %}" class="icon-btn" title="Edit task" aria-label="Edit task">
+      <i class="fa-regular fa-pen-to-square"></i>
+    </a>
+    <a
+      href="{% url 'tasks:task_delete' task.pk %}"
+      class="icon-btn icon-btn-danger"
+      title="Delete task"
+      aria-label="Delete task"
+      data-delete-trigger
+      data-delete-url="{% url 'tasks:task_delete' task.pk %}"
+      data-delete-name="{{ task.title }}"
+      data-delete-hint="This task will be permanently removed from your workspace."
+    >
+      <i class="fa-regular fa-trash-can"></i>
+    </a>
+  </div>
+</div>
