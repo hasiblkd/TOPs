@@ -1,0 +1,20 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Student Profile: {{ student.student_id }}{% endblock %}
+{% block content %}
+<div class="ss-card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h4 class="fw-bold mb-1">{{ student.user.get_full_name|default:student.user.email }}</h4>
+      <p class="text-muted mb-2">ID: <strong>{{ student.student_id }}</strong> | Admission: <strong>{{ student.admission_number }}</strong></p>
+      <span class="badge bg-primary">{{ student.school_class.name|default:"Unassigned" }}</span>
+      <span class="badge bg-secondary">Section {{ student.section.name|default:"-" }}</span>
+      <span class="badge bg-success">{{ student.status }}</span>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{% url 'examination:marksheet_pdf' student.id %}" class="btn btn-outline-danger btn-sm">Marksheet PDF</a>
+      <a href="{% url 'digital_id:user_card' student.user_id %}" class="btn btn-outline-dark btn-sm">Digital ID</a>
+      {% if primary_role == 'PRINCIPAL' or primary_role == 'STAFF' %}<a href="{% url 'student:edit' student.id %}" class="btn btn-ss-primary btn-sm">Edit</a>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

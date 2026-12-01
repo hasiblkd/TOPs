@@ -1,0 +1,40 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Teacher Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="ss-card p-3"><small class="text-muted">Teacher ID</small><h5 class="fw-bold mb-0">{{ teacher.teacher_id|default:"Admin View" }}</h5></div></div>
+  <div class="col-md-3"><div class="ss-card p-3"><small class="text-muted">Assigned Subjects</small><h3 class="fw-bold mb-0">{{ assigned_subjects|length }}</h3></div></div>
+  <div class="col-md-3"><div class="ss-card p-3"><small class="text-muted">Homeroom Sections</small><h3 class="fw-bold mb-0">{{ homeroom_sections|length }}</h3></div></div>
+  <div class="col-md-3"><div class="ss-card p-3"><small class="text-muted">Pending Corrections</small><h3 class="fw-bold text-warning mb-0">{{ pending_corrections|default:0 }}</h3></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="ss-card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Today's Classes</h6>
+        <a href="{% url 'attendance:mark' %}" class="btn btn-ss-primary btn-sm">Mark Attendance</a>
+      </div>
+      {% for t in today_timetable %}
+        <div class="border-bottom py-2 d-flex justify-content-between">
+          <span>{{ t.start_time|time:"H:i" }} - {{ t.end_time|time:"H:i" }} • <strong>{{ t.school_class.name }}</strong> ({{ t.subject.name }})</span>
+          <span class="badge bg-secondary">Room {{ t.classroom }}</span>
+        </div>
+      {% empty %}<p class="text-muted mb-0">No timetable slots today.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="ss-card p-4">
+      <div class="d-flex justify-content-between mb-3">
+        <h6 class="fw-bold mb-0">Recent Assignments</h6>
+        <a href="{% url 'assignment:add' %}" class="btn btn-outline-primary btn-sm">New Assignment</a>
+      </div>
+      {% for a in recent_assignments %}
+        <div class="border-bottom py-2 d-flex justify-content-between">
+          <span>{{ a.title }} ({{ a.school_class.name }})</span>
+          <a href="{% url 'assignment:detail' a.id %}" class="btn btn-sm btn-outline-secondary">Review</a>
+        </div>
+      {% empty %}<p class="text-muted mb-0">No assignments yet.</p>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

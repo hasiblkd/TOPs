@@ -1,0 +1,8 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Staff Leaves{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% if staff %}<div class="col-lg-4"><div class="ss-card p-4"><h6 class="fw-bold">Apply Leave</h6><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-ss-primary btn-sm" type="submit">Submit</button></form></div></div>{% endif %}
+  <div class="col-lg-8"><div class="ss-card p-4"><h6 class="fw-bold">Leave Requests</h6><table class="table"><thead><tr><th>Staff</th><th>Dates</th><th>Reason</th><th>Status</th></tr></thead><tbody>{% for l in leaves %}<tr><td>{{ l.staff.staff_id }}</td><td>{{ l.start_date }} - {{ l.end_date }}</td><td>{{ l.reason }}</td><td>{{ l.status }}</td></tr>{% empty %}<tr><td colspan="4" class="text-muted">No leaves.</td></tr>{% endfor %}</tbody></table></div></div>
+</div>
+{% endblock %}

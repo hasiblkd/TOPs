@@ -1,0 +1,9 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Library Catalog & Issues{% endblock %}
+{% block content %}
+<div class="d-flex gap-2 mb-3">{% if primary_role == 'PRINCIPAL' or primary_role == 'STAFF' %}<a href="{% url 'library:book_add' %}" class="btn btn-ss-primary btn-sm">+ Add Book</a><a href="{% url 'library:issue' %}" class="btn btn-outline-primary btn-sm">Issue Book</a>{% endif %}</div>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="ss-card p-4"><h6 class="fw-bold">Books</h6>{% for b in books %}<div class="border-bottom py-2 d-flex justify-content-between"><span><strong>{{ b.title }}</strong> by {{ b.author }}</span><span class="badge bg-primary">{{ b.available_copies }}/{{ b.total_copies }}</span></div>{% empty %}<p class="text-muted">No books.</p>{% endfor %}</div></div>
+  <div class="col-lg-6"><div class="ss-card p-4"><h6 class="fw-bold">Issued Books</h6>{% for i in issues %}<div class="border-bottom py-2 d-flex justify-content-between align-items-center"><span>{{ i.book.title }} → {{ i.borrower.email }} (Due {{ i.due_date }})</span>{% if not i.returned_at and primary_role != 'STUDENT' %}<form method="post" action="{% url 'library:return_book' i.id %}">{% csrf_token %}<button class="btn btn-sm btn-outline-success">Return</button></form>{% elif i.returned_at %}<span class="badge bg-success">Returned (Fine: {{ i.fine_amount }})</span>{% endif %}</div>{% empty %}<p class="text-muted">No active issues.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}

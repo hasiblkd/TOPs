@@ -1,0 +1,10 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Admissions Pipeline{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold mb-0">Admission Applications</h5><a href="{% url 'admissions:apply' %}" class="btn btn-ss-primary btn-sm">+ New Application</a></div>
+  <table class="table"><thead><tr><th>App No</th><th>Applicant</th><th>Class</th><th>Guardian</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>{% for a in applications %}<tr><td>{{ a.application_number }}</td><td>{{ a.applicant_name }}</td><td>{{ a.applying_class.name|default:"-" }}</td><td>{{ a.guardian_name }}</td><td><span class="badge bg-primary">{{ a.status }}</span></td>
+  <td><form method="post" action="{% url 'admissions:decision' a.id 'APPROVED' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success">Approve</button></form> <form method="post" action="{% url 'admissions:decision' a.id 'REJECTED' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Reject</button></form></td></tr>{% empty %}<tr><td colspan="6" class="text-muted">No applications yet.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

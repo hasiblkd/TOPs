@@ -1,0 +1,22 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Attendance Management{% endblock %}
+{% block content %}
+<div class="ss-card p-4 mb-4">
+  <div class="d-flex justify-content-between mb-3 flex-wrap gap-2">
+    <form class="d-flex gap-2" method="get">
+      <select name="class_id" class="form-select form-select-sm"><option value="">All Classes</option>{% for c in classes %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+      <input type="date" name="date" value="{{ request.GET.date }}" class="form-control form-control-sm">
+      <button class="btn btn-outline-primary btn-sm">Filter</button>
+    </form>
+    <div class="d-flex gap-2">
+      <a href="{% url 'attendance:corrections' %}" class="btn btn-outline-secondary btn-sm">Correction Requests</a>
+      {% if primary_role == 'PRINCIPAL' or primary_role == 'TEACHER' or request.user.is_superuser %}<a href="{% url 'attendance:mark' %}" class="btn btn-ss-primary btn-sm">Mark Class Attendance</a>{% endif %}
+    </div>
+  </div>
+  <table class="table table-hover"><thead><tr><th>Date</th><th>Student</th><th>Class</th><th>Subject</th><th>Status</th><th>Remarks</th></tr></thead>
+  <tbody>{% for r in records %}<tr><td>{{ r.date }}</td><td>{{ r.student.user.get_full_name }} ({{ r.student.student_id }})</td><td>{{ r.school_class.name|default:"-" }}</td><td>{{ r.subject.name|default:"Daily" }}</td><td><span class="badge {% if r.status == 'PRESENT' %}bg-success{% elif r.status == 'ABSENT' %}bg-danger{% else %}bg-warning{% endif %}">{{ r.status }}</span></td><td>{{ r.remarks|default:"-" }}</td></tr>{% empty %}<tr><td colspan="6" class="text-muted text-center">No attendance records found.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% if frequent_absentees and primary_role != 'STUDENT' %}
+<div class="ss-card p-4"><h6 class="fw-bold text-danger">Frequent Absentees (3+ Absences)</h6>{% for s in frequent_absentees %}<span class="badge bg-danger me-2">{{ s.student_id }} - {{ s.user.get_full_name }} ({{ s.absent_count }})</span>{% endfor %}</div>
+{% endif %}
+{% endblock %}

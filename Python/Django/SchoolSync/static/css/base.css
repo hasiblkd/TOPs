@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--ss-font);
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  margin: 0;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ss-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ss-sidebar {
+  width: 268px;
+  background: linear-gradient(180deg, var(--ss-primary) 0%, #1E1B4B 100%);
+  color: #E2E8F0;
+  padding: 1.25rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, width 0.25s ease;
+  z-index: 1030;
+}
+
+.ss-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  margin-bottom: 0.85rem;
+}
+
+.ss-brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--ss-secondary), var(--ss-accent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.4);
+}
+
+.ss-nav-section {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+  padding: 0.75rem 0.85rem 0.35rem;
+}
+
+.ss-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 10px;
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  margin-bottom: 2px;
+}
+
+.ss-nav-link:hover,
+.ss-nav-link.active {
+  background: rgba(99, 102, 241, 0.22);
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.ss-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ss-topbar {
+  background: var(--ss-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ss-border);
+  padding: 0.85rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.ss-content {
+  padding: 1.5rem;
+  animation: ssFadeIn 0.32s ease-out;
+}
+
+.ss-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius);
+  box-shadow: var(--ss-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ss-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ss-shadow-lg);
+}
+
+.ss-glass {
+  background: var(--ss-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ss-border);
+}
+
+.ss-kpi-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: #fff;
+}
+
+.bg-grad-indigo { background: linear-gradient(135deg, var(--ss-secondary), var(--ss-accent)); }
+.bg-grad-cyan { background: linear-gradient(135deg, #06B6D4, #3B82F6); }
+.bg-grad-emerald { background: linear-gradient(135deg, #10B981, #059669); }
+.bg-grad-amber { background: linear-gradient(135deg, #F59E0B, #EA580C); }
+.bg-grad-rose { background: linear-gradient(135deg, #F43F5E, #E11D48); }
+
+.btn-ss-primary {
+  background: linear-gradient(135deg, var(--ss-secondary), var(--ss-accent));
+  border: none;
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-ss-primary:hover {
+  color: #FFFFFF;
+  opacity: 0.94;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+}
+
+.table {
+  color: var(--ss-text);
+}
+
+.form-control, .form-select {
+  background-color: var(--ss-surface);
+  color: var(--ss-text);
+  border-color: var(--ss-border);
+  border-radius: 10px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--ss-secondary);
+  box-shadow: 0 0 0 0.22rem rgba(79, 70, 229, 0.18);
+  background-color: var(--ss-surface);
+  color: var(--ss-text);
+}
+
+@keyframes ssFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 991.98px) {
+  .ss-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+  }
+  .ss-sidebar.open {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Examination Results{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <table class="table table-hover"><thead><tr><th>Exam</th><th>Student</th><th>Subject</th><th>Marks</th><th>%</th><th>Grade</th><th>Status</th><th>Marksheet</th></tr></thead>
+  <tbody>{% for m in marks_list %}<tr><td>{{ m.exam_subject.examination.name }}</td><td>{{ m.student.student_id }}</td><td>{{ m.exam_subject.subject.name }}</td><td>{{ m.marks_obtained }}/{{ m.exam_subject.max_marks }}</td><td>{{ m.percentage }}%</td><td><span class="badge bg-primary">{{ m.grade }}</span></td><td>{% if m.is_pass %}<span class="badge bg-success">PASS</span>{% else %}<span class="badge bg-danger">FAIL</span>{% endif %}</td><td><a href="{% url 'examination:marksheet_pdf' m.student_id %}" class="btn btn-sm btn-outline-danger">PDF</a></td></tr>{% empty %}<tr><td colspan="8" class="text-muted text-center">No results available yet.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

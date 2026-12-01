@@ -1,0 +1,18 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Staff Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="ss-card p-3"><small class="text-muted">Staff ID</small><h5 class="fw-bold mb-0">{{ staff.staff_id|default:"Admin View" }}</h5></div></div>
+  <div class="col-md-4"><div class="ss-card p-3"><small class="text-muted">Department</small><h5 class="fw-bold mb-0">{{ staff.department|default:"Administration" }}</h5></div></div>
+  <div class="col-md-4"><div class="ss-card p-3"><small class="text-muted">Assigned Duties</small><h3 class="fw-bold mb-0">{{ duties|length }}</h3></div></div>
+</div>
+<div class="ss-card p-4">
+  <h6 class="fw-bold mb-3">My Duties</h6>
+  {% for d in duties %}
+    <div class="d-flex justify-content-between border-bottom py-2">
+      <span><strong>{{ d.title }}</strong> - {{ d.description }}</span>
+      <span class="badge {% if d.is_completed %}bg-success{% else %}bg-warning{% endif %}">{% if d.is_completed %}Completed{% else %}Pending{% endif %}</span>
+    </div>
+  {% empty %}<p class="text-muted mb-0">No assigned duties.</p>{% endfor %}
+</div>
+{% endblock %}

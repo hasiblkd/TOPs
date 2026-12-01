@@ -1,0 +1,115 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Principal Executive Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="ss-card ss-card-hover p-3 d-flex justify-content-between align-items-center">
+      <div><small class="text-muted">Total Students</small><h3 class="fw-bold mb-0" data-counter="{{ kpis.total_students }}">{{ kpis.total_students }}</h3></div>
+      <div class="ss-kpi-icon bg-grad-indigo"><i class="bi bi-people"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="ss-card ss-card-hover p-3 d-flex justify-content-between align-items-center">
+      <div><small class="text-muted">Total Teachers</small><h3 class="fw-bold mb-0" data-counter="{{ kpis.total_teachers }}">{{ kpis.total_teachers }}</h3></div>
+      <div class="ss-kpi-icon bg-grad-cyan"><i class="bi bi-person-workspace"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="ss-card ss-card-hover p-3 d-flex justify-content-between align-items-center">
+      <div><small class="text-muted">Total Parents</small><h3 class="fw-bold mb-0" data-counter="{{ kpis.total_parents }}">{{ kpis.total_parents }}</h3></div>
+      <div class="ss-kpi-icon bg-grad-emerald"><i class="bi bi-house-heart"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="ss-card ss-card-hover p-3 d-flex justify-content-between align-items-center">
+      <div><small class="text-muted">Total Staff</small><h3 class="fw-bold mb-0" data-counter="{{ kpis.total_staff }}">{{ kpis.total_staff }}</h3></div>
+      <div class="ss-kpi-icon bg-grad-amber"><i class="bi bi-briefcase"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="ss-card ss-card-hover p-3 d-flex justify-content-between align-items-center">
+      <div><small class="text-muted">Classes</small><h3 class="fw-bold mb-0" data-counter="{{ kpis.total_classes }}">{{ kpis.total_classes }}</h3></div>
+      <div class="ss-kpi-icon bg-grad-indigo"><i class="bi bi-building"></i></div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="ss-card ss-card-hover p-3"><small class="text-muted">Present Today</small><h3 class="fw-bold text-success mb-0" data-counter="{{ kpis.present_students }}">{{ kpis.present_students }}</h3></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="ss-card ss-card-hover p-3"><small class="text-muted">Absent Today</small><h3 class="fw-bold text-danger mb-0" data-counter="{{ kpis.absent_students }}">{{ kpis.absent_students }}</h3></div>
+  </div>
+  <div class="col-6 col-lg-2">
+    <div class="ss-card ss-card-hover p-3"><small class="text-muted">Fees Collected</small><h4 class="fw-bold text-success mb-0">{{ kpis.fees_collected }}</h4></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="ss-card ss-card-hover p-3"><small class="text-muted">Pending Fees</small><h4 class="fw-bold text-warning mb-0">{{ kpis.pending_fees }}</h4></div>
+  </div>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6"><div class="ss-card p-3"><h6 class="fw-bold mb-3">Attendance Analytics (7 Days)</h6><canvas id="attChart" height="160"></canvas></div></div>
+  <div class="col-lg-6"><div class="ss-card p-3"><h6 class="fw-bold mb-3">Exam Performance by Subject</h6><canvas id="examChart" height="160"></canvas></div></div>
+  <div class="col-lg-4"><div class="ss-card p-3"><h6 class="fw-bold mb-3">Fee Collection Split</h6><canvas id="feeChart" height="190"></canvas></div></div>
+  <div class="col-lg-4"><div class="ss-card p-3"><h6 class="fw-bold mb-3">Student Distribution by Class</h6><canvas id="distChart" height="190"></canvas></div></div>
+  <div class="col-lg-4"><div class="ss-card p-3"><h6 class="fw-bold mb-3">Admission Trends</h6><canvas id="admChart" height="190"></canvas></div></div>
+</div>
+
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h6 class="fw-bold mb-0">Recent Announcements</h6>
+    <a href="{% url 'notifications:announcement_add' %}" class="btn btn-ss-primary btn-sm">New Announcement</a>
+  </div>
+  {% for a in announcements %}
+    <div class="border-bottom py-2">
+      <strong>{{ a.title }}</strong> <span class="badge bg-secondary ms-2">{{ a.target_role }}</span>
+      <p class="small text-muted mb-0">{{ a.body }}</p>
+    </div>
+  {% empty %}
+    <p class="text-muted mb-0">No announcements yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const data = {{ charts_json|safe }};
+new Chart(document.getElementById("attChart"), {
+  type: "line",
+  data: {
+    labels: data.attendance.labels,
+    datasets: [
+      { label: "Present", data: data.attendance.present, borderColor: "#10B981", tension: 0.35 },
+      { label: "Absent", data: data.attendance.absent, borderColor: "#F43F5E", tension: 0.35 }
+    ]
+  }
+});
+new Chart(document.getElementById("examChart"), {
+  type: "bar",
+  data: {
+    labels: data.exams.labels,
+    datasets: [{ label: "Avg Score", data: data.exams.scores, backgroundColor: "#4F46E5", borderRadius: 6 }]
+  }
+});
+new Chart(document.getElementById("feeChart"), {
+  type: "doughnut",
+  data: {
+    labels: ["Paid", "Pending"],
+    datasets: [{ data: [data.fees.paid, data.fees.pending], backgroundColor: ["#10B981", "#F59E0B"] }]
+  }
+});
+new Chart(document.getElementById("distChart"), {
+  type: "bar",
+  data: {
+    labels: data.distribution.labels,
+    datasets: [{ label: "Students", data: data.distribution.counts, backgroundColor: "#8B5CF6", borderRadius: 6 }]
+  }
+});
+new Chart(document.getElementById("admChart"), {
+  type: "pie",
+  data: {
+    labels: data.admissions.labels,
+    datasets: [{ data: data.admissions.counts, backgroundColor: ["#4F46E5", "#06B6D4", "#10B981", "#F43F5E"] }]
+  }
+});
+</script>
+{% endblock %}

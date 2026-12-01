@@ -1,0 +1,8 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}System Audit Logs{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <table class="table table-sm table-hover"><thead><tr><th>Timestamp</th><th>User</th><th>Action</th><th>Model</th><th>Old Value</th><th>New Value</th></tr></thead>
+  <tbody>{% for l in logs %}<tr><td>{{ l.timestamp|date:"Y-m-d H:i:s" }}</td><td>{{ l.user.email|default:"System" }}</td><td><span class="badge bg-secondary">{{ l.action }}</span></td><td>{{ l.model_name }} #{{ l.object_id }}</td><td class="small">{{ l.old_value|truncatechars:50 }}</td><td class="small">{{ l.new_value|truncatechars:50 }}</td></tr>{% empty %}<tr><td colspan="6" class="text-muted">No audit logs recorded.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

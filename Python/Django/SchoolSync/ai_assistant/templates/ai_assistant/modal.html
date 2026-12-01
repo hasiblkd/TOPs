@@ -1,0 +1,70 @@
+<div class="modal fade" id="aiModal" tabindex="-1" aria-labelledby="aiModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content ss-card">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="aiModalLabel"><i class="bi bi-stars text-primary me-2"></i>AI Study Assistant</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="aiPrompt" class="form-label fw-semibold">Ask a study question</label>
+          <textarea id="aiPrompt" class="form-control" rows="3" placeholder="Explain Newton's second law or summarize my uploaded PDF notes..."></textarea>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="aiTags" class="form-label fw-semibold">Subject / Tags</label>
+            <input type="text" id="aiTags" class="form-control" placeholder="e.g. Physics, Algebra">
+          </div>
+          <div class="col-md-6">
+            <label for="aiFile" class="form-label fw-semibold">Upload PDF Notes (optional)</label>
+            <input class="form-control" type="file" id="aiFile" accept="application/pdf">
+          </div>
+        </div>
+        <div id="aiResponse" class="p-3 rounded-3 border" style="min-height:120px; white-space:pre-wrap;">Ask anything to get structured study explanations and revision tips.</div>
+      </div>
+      <div class="modal-footer border-0 justify-content-between">
+        <a href="{% url 'ai_assistant:tips_report' %}" class="btn btn-outline-secondary btn-sm">View Saved Study Tips</a>
+        <button id="aiSubmit" type="button" class="btn btn-ss-primary px-4">Ask Assistant</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const submitBtn = document.getElementById("aiSubmit");
+  if (!submitBtn) return;
+  submitBtn.addEventListener("click", async () => {
+    const prompt = document.getElementById("aiPrompt").value.trim();
+    const tags = document.getElementById("aiTags").value.trim();
+    const fileInput = document.getElementById("aiFile");
+    const respDiv = document.getElementById("aiResponse");
+    if (!prompt) {
+      respDiv.textContent = "Please type a question first.";
+      return;
+    }
+    respDiv.innerHTML = "<em>Thinking & indexing any uploaded PDF...</em>";
+    const formData = new FormData();
+    formData.append("prompt", prompt);
+    formData.append("tags", tags);
+    if (fileInput.files.length > 0) {
+      formData.append("file", fileInput.files[0]);
+    }
+    try {
+      const r = await fetch("{% url 'ai_assistant:query' %}", {
+        method: "POST",
+        headers: { "X-CSRFToken": "{{ csrf_token }}" },
+        body: formData
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        respDiv.textContent = data.error || "Request failed.";
+        return;
+      }
+      respDiv.textContent = data.response || "No response.";
+    } catch (e) {
+      respDiv.textContent = "Error contacting AI Study Assistant.";
+    }
+  });
+});
+</script>

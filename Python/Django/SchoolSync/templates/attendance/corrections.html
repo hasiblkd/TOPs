@@ -1,0 +1,22 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Attendance Corrections{% endblock %}
+{% block content %}
+<div class="row g-4">
+  {% if my_records %}
+  <div class="col-lg-4"><div class="ss-card p-4"><h6 class="fw-bold mb-3">Request Correction</h6>
+    <form method="post">{% csrf_token %}
+      <div class="mb-2"><label class="form-label">Record</label><select name="attendance_id" class="form-select">{% for r in my_records %}<option value="{{ r.id }}">{{ r.date }} ({{ r.status }})</option>{% endfor %}</select></div>
+      <div class="mb-2"><label class="form-label">Requested Status</label><select name="requested_status" class="form-select">{% for k,v in statuses %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+      <div class="mb-3"><label class="form-label">Reason</label><textarea name="reason" class="form-control" rows="2" required></textarea></div>
+      <button class="btn btn-ss-primary btn-sm">Submit</button>
+    </form>
+  </div></div>
+  {% endif %}
+  <div class="col-lg-8"><div class="ss-card p-4"><h6 class="fw-bold mb-3">Correction Requests</h6>
+    <table class="table"><thead><tr><th>Student</th><th>Date</th><th>Requested</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>{% for c in corrections %}<tr><td>{{ c.attendance.student.student_id }}</td><td>{{ c.attendance.date }}</td><td>{{ c.requested_status }}</td><td>{{ c.status }}</td>
+    <td>{% if primary_role == 'TEACHER' and c.status == 'PENDING' %}<form method="post" action="{% url 'attendance:correction_decision' c.id 'teacher_approve' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-primary">Teacher Verify</button></form>{% endif %}
+    {% if primary_role == 'PRINCIPAL' %}<form method="post" action="{% url 'attendance:correction_decision' c.id 'principal_approve' %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-success">Approve</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="text-muted">No requests.</td></tr>{% endfor %}</tbody></table>
+  </div></div>
+</div>
+{% endblock %}

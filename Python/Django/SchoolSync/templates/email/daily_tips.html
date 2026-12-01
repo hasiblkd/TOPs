@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: Arial, sans-serif; background:#F5F6FF; padding:24px; color:#1E293B;">
+  <div style="max-width:640px; margin:auto; background:#FFFFFF; border-radius:12px; padding:24px;">
+    <h2 style="color:#4F46E5; margin-top:0;">SchoolSync Daily AI Study Tips ({{ date }})</h2>
+    <p>Hello {{ user.get_full_name|default:user.email }}, here is a summary of your AI Study Assistant sessions:</p>
+    {% for tip in tips %}
+      <div style="border-left:4px solid #8B5CF6; padding:10px 14px; margin-bottom:16px; background:#F8FAFC;">
+        <p style="margin:0 0 6px;"><strong>Question:</strong> {{ tip.prompt }}</p>
+        {% if tip.tags %}<p style="margin:0 0 6px; font-size:12px; color:#4F46E5;">Tags: {{ tip.tags }}</p>{% endif %}
+        <p style="margin:0; white-space:pre-line;">{{ tip.response }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

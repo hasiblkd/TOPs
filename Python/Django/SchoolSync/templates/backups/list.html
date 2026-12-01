@@ -1,0 +1,16 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Backups & Scheduled Digests{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between mb-3 flex-wrap gap-2">
+    <h5 class="fw-bold mb-0">Database Backups</h5>
+    <div class="d-flex gap-2">
+      <form method="post" action="{% url 'backups:trigger_ai_email' %}">{% csrf_token %}<button class="btn btn-outline-primary btn-sm">Send Daily AI Tip Emails Now</button></form>
+      <form method="post" action="{% url 'backups:create' %}">{% csrf_token %}<button class="btn btn-ss-primary btn-sm">Create Manual Backup</button></form>
+    </div>
+  </div>
+  <table class="table"><thead><tr><th>Created</th><th>Type</th><th>Size (bytes)</th><th>File</th><th>Actions</th></tr></thead>
+  <tbody>{% for b in backups %}<tr><td>{{ b.created_at|date:"Y-m-d H:i" }}</td><td>{{ b.trigger_type }}</td><td>{{ b.size_bytes }}</td><td class="small">{{ b.file_path }}</td>
+  <td><a href="{% url 'backups:download' b.id %}" class="btn btn-sm btn-outline-secondary">Download</a> <form method="post" action="{% url 'backups:restore' b.id %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" onclick="return confirm('Restore this backup?')">Restore</button></form></td></tr>{% empty %}<tr><td colspan="5" class="text-muted">No backups yet.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

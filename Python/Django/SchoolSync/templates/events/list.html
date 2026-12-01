@@ -1,0 +1,8 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Events & Academic Calendar{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold mb-0">Upcoming Events</h5>{% if primary_role == 'PRINCIPAL' or primary_role == 'TEACHER' or primary_role == 'STAFF' %}<a href="{% url 'events:add' %}" class="btn btn-ss-primary btn-sm">+ Add Event</a>{% endif %}</div>
+  {% for e in events %}<div class="border-bottom py-2 d-flex justify-content-between"><div><strong>{{ e.title }}</strong> <span class="badge bg-info text-dark">{{ e.get_event_type_display }}</span><div class="small text-muted">{{ e.description }}</div></div><span class="small fw-semibold">{{ e.start_date }}</span></div>{% empty %}<p class="text-muted mb-0">No events scheduled.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Complaints & Feedback{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold mb-0">Complaints & Resolution</h5><a href="{% url 'complaints:add' %}" class="btn btn-ss-primary btn-sm">+ Submit Complaint</a></div>
+  <table class="table"><thead><tr><th>Subject</th><th>Category</th><th>By</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>{% for c in complaints %}<tr><td>{{ c.subject }}</td><td>{{ c.category }}</td><td>{{ c.submitted_by.email }}</td><td><span class="badge bg-secondary">{{ c.status }}</span></td>
+  <td>{% if primary_role == 'PRINCIPAL' or primary_role == 'STAFF' %}<form method="post" action="{% url 'complaints:resolve' c.id %}" class="d-flex gap-1">{% csrf_token %}<input type="text" name="resolution_notes" value="{{ c.resolution_notes }}" class="form-control form-control-sm" placeholder="Resolution..."><button class="btn btn-sm btn-success">Resolve</button></form>{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="text-muted">No complaints filed.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

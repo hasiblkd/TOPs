@@ -1,0 +1,9 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Discipline & Achievements{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold mb-0">Student Conduct & Awards</h5>{% if primary_role == 'PRINCIPAL' or primary_role == 'TEACHER' %}<a href="{% url 'discipline:add' %}" class="btn btn-ss-primary btn-sm">+ Record Entry</a>{% endif %}</div>
+  <table class="table"><thead><tr><th>Student</th><th>Type</th><th>Title</th><th>Remarks</th></tr></thead>
+  <tbody>{% for r in records %}<tr><td>{{ r.student.student_id }}</td><td><span class="badge bg-secondary">{{ r.record_type }}</span></td><td>{{ r.title }}</td><td>{{ r.remarks }}</td></tr>{% empty %}<tr><td colspan="4" class="text-muted">No records.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

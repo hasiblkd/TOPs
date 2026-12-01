@@ -1,0 +1,89 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="ss-card ss-card-hover p-3">
+      <small class="text-muted">Attendance</small>
+      <h3 class="fw-bold text-success mb-0">{{ attendance_pct }}%</h3>
+      <small class="text-muted">{{ present_days }} present / {{ absent_days }} absent</small>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="ss-card ss-card-hover p-3">
+      <small class="text-muted">Student ID</small>
+      <h5 class="fw-bold mb-0">{{ student.student_id|default:"Not linked" }}</h5>
+      <small class="text-muted">{{ student.school_class.name|default:"No class" }}</small>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="ss-card ss-card-hover p-3">
+      <small class="text-muted">Fees Paid / Pending</small>
+      <h5 class="fw-bold mb-0">{{ fee_paid }} / <span class="text-warning">{{ fee_pending }}</span></h5>
+      <a href="{% url 'fees:list' %}" class="small">View receipts</a>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="ss-card ss-card-hover p-3 d-flex justify-content-between align-items-center">
+      <div>
+        <small class="text-muted">Study Assistant</small>
+        <div class="mt-1"><button class="btn btn-ss-primary btn-sm" data-bs-toggle="modal" data-bs-target="#aiModal">Open AI Modal</button></div>
+      </div>
+      <div class="ss-kpi-icon bg-grad-indigo"><i class="bi bi-stars"></i></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="ss-card p-4">
+      <h6 class="fw-bold mb-3">Pending Assignments</h6>
+      {% for a in pending_assignments %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <div><strong>{{ a.title }}</strong><div class="small text-muted">{{ a.subject.name }} • Due {{ a.due_date|date:"M d, H:i" }}</div></div>
+          <a href="{% url 'assignment:detail' a.id %}" class="btn btn-outline-primary btn-sm align-self-center">Submit</a>
+        </div>
+      {% empty %}<p class="text-muted mb-0">No pending assignments.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="ss-card p-4">
+      <h6 class="fw-bold mb-3">Recent Exam Marks</h6>
+      {% for m in recent_marks %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <div><strong>{{ m.exam_subject.subject.name }}</strong><div class="small text-muted">{{ m.exam_subject.examination.name }}</div></div>
+          <span class="badge bg-primary align-self-center">{{ m.marks_obtained }} / {{ m.exam_subject.max_marks }} ({{ m.grade }})</span>
+        </div>
+      {% empty %}<p class="text-muted mb-0">No marks recorded yet.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="ss-card p-4">
+      <h6 class="fw-bold mb-3">Today's Timetable</h6>
+      {% for t in today_timetable %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span>{{ t.start_time|time:"H:i" }} - {{ t.end_time|time:"H:i" }} • <strong>{{ t.subject.name }}</strong></span>
+          <span class="small text-muted">Room {{ t.classroom }}</span>
+        </div>
+      {% empty %}<p class="text-muted mb-0">No classes scheduled today.</p>{% endfor %}
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="ss-card p-4">
+      <h6 class="fw-bold mb-3">Study Materials & Quick Links</h6>
+      {% for mat in study_materials %}
+        <div class="d-flex justify-content-between border-bottom py-2">
+          <span>{{ mat.title }} ({{ mat.subject.name }})</span>
+          <a href="{{ mat.file.url }}" class="btn btn-sm btn-outline-secondary" target="_blank">Download</a>
+        </div>
+      {% empty %}<p class="text-muted">No recent materials.</p>{% endfor %}
+      <div class="mt-3 d-flex flex-wrap gap-2">
+        <a href="{% url 'accounts:login_history' %}" class="btn btn-outline-secondary btn-sm">Login History</a>
+        <a href="{% url 'ai_assistant:tips_report' %}" class="btn btn-outline-primary btn-sm">AI Tips Report</a>
+        <a href="{% url 'ai_assistant:pdf_search' %}" class="btn btn-outline-info btn-sm">PDF Search</a>
+        <a href="{% url 'digital_id:my_card' %}" class="btn btn-outline-dark btn-sm">Digital ID Card</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

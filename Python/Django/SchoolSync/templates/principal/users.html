@@ -1,0 +1,36 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Users & Role Permissions{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <form class="row g-2 mb-3" method="get">
+    <div class="col-md-5"><input type="text" name="q" value="{{ request.GET.q }}" class="form-control" placeholder="Search email or name..."></div>
+    <div class="col-md-4">
+      <select name="role" class="form-select">
+        <option value="">All Roles</option>
+        {% for r in all_roles %}<option value="{{ r.code }}" {% if request.GET.role == r.code %}selected{% endif %}>{{ r.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3"><button class="btn btn-ss-primary w-100" type="submit">Filter</button></div>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead><tr><th>Name</th><th>Email</th><th>Roles</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for u in users_list %}
+          <tr>
+            <td>{{ u.get_full_name|default:"-" }}</td>
+            <td>{{ u.email }}</td>
+            <td>{% for r in u.roles.all %}<span class="badge bg-primary me-1">{{ r.code }}</span>{% endfor %}</td>
+            <td>{% if u.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}</td>
+            <td>
+              <form method="post" action="{% url 'principal:user_toggle' u.id %}" class="d-inline">{% csrf_token %}
+                <button class="btn btn-sm btn-outline-secondary" type="submit">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

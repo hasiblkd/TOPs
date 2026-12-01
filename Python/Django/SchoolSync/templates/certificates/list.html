@@ -1,0 +1,9 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Certificates{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold mb-0">Issued Certificates</h5>{% if primary_role == 'PRINCIPAL' or primary_role == 'STAFF' %}<a href="{% url 'certificates:add' %}" class="btn btn-ss-primary btn-sm">+ Issue Certificate</a>{% endif %}</div>
+  <table class="table"><thead><tr><th>Cert No</th><th>Student</th><th>Type</th><th>Issued</th><th>PDF</th></tr></thead>
+  <tbody>{% for c in certificates %}<tr><td>{{ c.certificate_number }}</td><td>{{ c.student.student_id }}</td><td>{{ c.get_certificate_type_display }}</td><td>{{ c.issued_date }}</td><td><a href="{% url 'certificates:pdf' c.id %}" class="btn btn-sm btn-outline-danger">Download PDF</a></td></tr>{% empty %}<tr><td colspan="5" class="text-muted">No certificates issued.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

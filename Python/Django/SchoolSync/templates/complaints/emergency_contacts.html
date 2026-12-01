@@ -1,0 +1,9 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Restricted Emergency Contacts{% endblock %}
+{% block content %}
+<div class="ss-card p-4">
+  <h5 class="fw-bold mb-3">Student & Guardian Emergency Directory</h5>
+  <table class="table"><thead><tr><th>Student</th><th>Class</th><th>Emergency Contact</th><th>Verified Parents</th></tr></thead>
+  <tbody>{% for s in students %}<tr><td>{{ s.student_id }} - {{ s.user.get_full_name }}</td><td>{{ s.school_class.name|default:"-" }}</td><td>{{ s.emergency_contact_name|default:"-" }} ({{ s.emergency_contact_phone|default:"-" }})</td><td>{% for l in s.parent_links.all %}<div>{{ l.parent.user.get_full_name }} ({{ l.relationship_type }}) - {{ l.parent.user.phone }}</div>{% empty %}-{% endfor %}</td></tr>{% empty %}<tr><td colspan="4" class="text-muted">No students.</td></tr>{% endfor %}</tbody></table>
+</div>
+{% endblock %}

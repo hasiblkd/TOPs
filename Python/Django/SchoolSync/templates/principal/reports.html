@@ -1,0 +1,39 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Centralized Reports & Exports{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="ss-card p-4">
+      <h5 class="fw-bold">Students Directory</h5>
+      <p class="small text-muted">Export complete student roster with admission numbers and class allocation.</p>
+      <div class="d-flex gap-2">
+        <a href="{% url 'principal:export_report' 'students' 'csv' %}" class="btn btn-outline-primary btn-sm">CSV</a>
+        <a href="{% url 'principal:export_report' 'students' 'xlsx' %}" class="btn btn-outline-success btn-sm">Excel</a>
+        <a href="{% url 'principal:export_report' 'students' 'pdf' %}" class="btn btn-outline-danger btn-sm">PDF</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="ss-card p-4">
+      <h5 class="fw-bold">Fee Collection Ledger</h5>
+      <p class="small text-muted">Export verified fee receipts, amounts, and statuses.</p>
+      <div class="d-flex gap-2">
+        <a href="{% url 'principal:export_report' 'fees' 'csv' %}" class="btn btn-outline-primary btn-sm">CSV</a>
+        <a href="{% url 'principal:export_report' 'fees' 'xlsx' %}" class="btn btn-outline-success btn-sm">Excel</a>
+        <a href="{% url 'principal:export_report' 'fees' 'pdf' %}" class="btn btn-outline-danger btn-sm">PDF</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="ss-card p-4">
+      <h5 class="fw-bold">Attendance Summary</h5>
+      <p class="small text-muted">Export recent daily and subject-wise attendance logs.</p>
+      <div class="d-flex gap-2">
+        <a href="{% url 'principal:export_report' 'attendance' 'csv' %}" class="btn btn-outline-primary btn-sm">CSV</a>
+        <a href="{% url 'principal:export_report' 'attendance' 'xlsx' %}" class="btn btn-outline-success btn-sm">Excel</a>
+        <a href="{% url 'principal:export_report' 'attendance' 'pdf' %}" class="btn btn-outline-danger btn-sm">PDF</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

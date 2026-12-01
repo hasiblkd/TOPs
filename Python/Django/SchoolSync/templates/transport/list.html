@@ -1,0 +1,11 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Transport & Routes{% endblock %}
+{% block content %}
+<div class="d-flex gap-2 mb-3 flex-wrap">
+  {% if primary_role == 'PRINCIPAL' or primary_role == 'STAFF' %}<a href="{% url 'transport:bus_add' %}" class="btn btn-ss-primary btn-sm">+ Bus</a><a href="{% url 'transport:route_add' %}" class="btn btn-outline-primary btn-sm">+ Route</a><a href="{% url 'transport:allocation_add' %}" class="btn btn-outline-secondary btn-sm">+ Allocate Student</a>{% endif %}
+</div>
+<div class="row g-4">
+  <div class="col-md-6"><div class="ss-card p-4"><h6 class="fw-bold">Routes</h6>{% for r in routes %}<div class="border-bottom py-2"><strong>{{ r.name }}</strong> • Bus: {{ r.bus.bus_number|default:"-" }} • Fee: {{ r.monthly_fee }}<div class="small text-muted">{{ r.stops_summary }}</div></div>{% empty %}<p class="text-muted">No routes.</p>{% endfor %}</div></div>
+  <div class="col-md-6"><div class="ss-card p-4"><h6 class="fw-bold">Student Allocations</h6>{% for a in allocations %}<div class="border-bottom py-2">{{ a.student.student_id }} • {{ a.route.name }} (Stop: {{ a.pickup_stop }})</div>{% empty %}<p class="text-muted">No allocations.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}

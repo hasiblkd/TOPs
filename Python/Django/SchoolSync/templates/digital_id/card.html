@@ -1,0 +1,19 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Digital ID Card{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="ss-card p-4 text-center">
+      <span class="badge bg-primary mb-2">{{ role_label }}</span>
+      <h4 class="fw-bold mb-1">{{ target_user.get_full_name|default:target_user.email }}</h4>
+      <p class="text-muted mb-3">{{ id_code }}</p>
+      <img src="{{ qr_uri }}" alt="QR Code" class="img-fluid mb-3" style="max-width:180px;">
+      <div class="text-start border-top pt-3 small">
+        <div><strong>Email:</strong> {{ target_user.email }}</div>
+        {% for k, v in extra.items %}<div><strong>{{ k }}:</strong> {{ v }}</div>{% endfor %}
+      </div>
+      <button class="btn btn-ss-primary btn-sm mt-3" onclick="window.print()"><i class="bi bi-printer me-1"></i> Print / Save PDF</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

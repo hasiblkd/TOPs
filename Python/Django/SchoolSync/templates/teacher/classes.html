@@ -1,0 +1,8 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Assigned Classes & Subjects{% endblock %}
+{% block content %}
+<div class="row g-4">
+  <div class="col-md-6"><div class="ss-card p-4"><h6 class="fw-bold mb-3">Homeroom Sections</h6>{% for s in homeroom_sections %}<div class="border-bottom py-2">{{ s }}</div>{% empty %}<p class="text-muted">None assigned.</p>{% endfor %}</div></div>
+  <div class="col-md-6"><div class="ss-card p-4"><h6 class="fw-bold mb-3">Subject Allocations</h6>{% for cs in assigned_subjects %}<div class="border-bottom py-2">{{ cs.school_class.name }} - {{ cs.subject.name }}</div>{% empty %}<p class="text-muted">None assigned.</p>{% endfor %}</div></div>
+</div>
+{% endblock %}

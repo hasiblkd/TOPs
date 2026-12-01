@@ -1,0 +1,29 @@
+{% extends "base/dashboard.html" %}
+{% block page_heading %}Examinations & Online Tests{% endblock %}
+{% block content %}
+<div class="d-flex gap-2 mb-3 flex-wrap">
+  {% if primary_role == 'PRINCIPAL' or primary_role == 'TEACHER' or request.user.is_superuser %}
+    <a href="{% url 'examination:add' %}" class="btn btn-ss-primary btn-sm">+ New Exam</a>
+    <a href="{% url 'examination:subject_add' %}" class="btn btn-outline-primary btn-sm">+ Schedule Subject</a>
+    <a href="{% url 'examination:question_add' %}" class="btn btn-outline-info btn-sm">+ Add Question</a>
+  {% endif %}
+  <a href="{% url 'examination:results' %}" class="btn btn-outline-success btn-sm">View Results</a>
+</div>
+{% for e in exams %}
+<div class="ss-card p-4 mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="fw-bold mb-0">{{ e.name }} <span class="badge bg-primary">{{ e.school_class.name }}</span> {% if e.is_online %}<span class="badge bg-info text-dark">Online ({{ e.duration_minutes }}m)</span>{% endif %}</h5>
+    <span class="small text-muted">{{ e.start_date }} to {{ e.end_date }}</span>
+  </div>
+  {% for es in e.exam_subjects.all %}
+    <div class="d-flex justify-content-between border-top py-2">
+      <span><strong>{{ es.subject.name }}</strong> • {{ es.exam_date }} (Max: {{ es.max_marks }})</span>
+      <div class="d-flex gap-2">
+        {% if e.is_online and primary_role == 'STUDENT' %}<a href="{% url 'examination:online_exam' es.id %}" class="btn btn-sm btn-ss-primary">Start Online Exam</a>{% endif %}
+        {% if primary_role == 'PRINCIPAL' or primary_role == 'TEACHER' %}<a href="{% url 'examination:marks_entry' es.id %}" class="btn btn-sm btn-outline-primary">Enter Marks</a>{% endif %}
+      </div>
+    </div>
+  {% empty %}<p class="text-muted small mb-0">No subjects scheduled yet.</p>{% endfor %}
+</div>
+{% empty %}<div class="ss-card p-4 text-muted">No examinations created yet.</div>{% endfor %}
+{% endblock %}
