@@ -1,0 +1,88 @@
+what is css?
+CSS stand for casecading style sheet.It is used design html page.
+
+
+How to apply CSS?
+there 3 types of CSS:-
+1. Inline CSS
+2. Internal CSS
+3. External CSS
+
+1. Inline CSS:-
+It is directly Apply inside of HTML Tag.
+
+2.Internal CSS:
+It write in side of style tag.
+
+3. External CSS:
+It is write in side saprate CSS file then Add in side html file using link tag.
+
+
+Types of Selector:-
+
+1. Element:-
+p{} is apply to all Paragraph.
+
+2. ID:-
+#Header it is apply to a particular Id.
+
+3.Class:-
+.box{} it is apply to a particular Class
+
+3. Universal:-
+* It is Apply to all Element.
+
+4. Group:-
+h1,p{}
+
+
+CSS
+
+CSS box model
+-> it is a layout concept where every html element is treated as a reactangular box made for four layer.
+ Four layer:-
+
+1. conctent
+2. padding
+3. margin
+4. border
+
+
+Property of Box-Sizing
+
+1. content-box(defualt)
+2. border-box
+
+
+Position
+
+Property of Position
+
+1. static
+2. relative
+3. Sticky
+4. Fixed
+5.absolute
+
+
+z-index
+->It is a CSS controls vertical stacking order of overlapping element along the imaginary z-axis.
+
+
+
+Display:-
+Flex:-
+
+Flex Child Prop
+
+1.flex-grow:- It is occupied the remaing space of parent container.
+2.flex-shrink:-It is used shrink the child box when screen is minimise.
+3.flex-basic
+4.flex
+5.align-self
+6. order
+
+
+Grid
+
+Grid:-
