@@ -1,0 +1,83 @@
+@media screen and (max-width:400px) {
+    nav{
+        /* padding: 25px 2%; */
+        flex-direction: column;
+        width: 100%;
+        align-items: flex-start;
+        gap:20px;
+        background-color: rgb(51, 131, 163);
+        
+    }
+    .logo-div{
+
+        font-size: 1.2em;
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+          align-items: center;
+          border-bottom: 1px solid white;
+          padding-bottom: 20px;
+    
+    }
+    .menu-label{
+        display: flex;
+        cursor: pointer;
+    }
+  
+   nav ul{
+        display: none;
+       flex-direction: column;
+   }
+   nav .btn{
+      display: none;
+   }
+     #menu-toggle:checked ~ ul{
+        display: flex;
+    }
+     #menu-toggle:checked ~ .btn{
+        display: flex;
+    }
+    .hero-div{
+        flex-direction: column;
+        padding: 50px 10px;
+        gap:20px;
+        text-align: center;
+    }
+    .destination{
+        padding: 50px 20px;
+    }
+    .dest-row{
+        grid-template-columns: 1fr;
+        gap:30px;
+    }
+     .book-row{
+         padding-top: 20px;
+    }
+    .booking{
+         padding: 50px 20px;
+    }
+    .book-row{
+       
+        grid-template-columns: 1fr;
+    }
+    .book-col{
+         padding-top: 50px;
+    }
+    .book-col:hover .blue{
+        position:  static;
+            padding-top: 50px;
+            opacity: 1;
+            z-index: 1;
+            top:0px;
+            visibility: visible;
+            transform: translateY(0px);
+}
+.showcase{
+    padding: 50px 20px;
+    grid-template-areas: 'side'
+            'main';
+    gap:30px;
+    
+}
+   
+}

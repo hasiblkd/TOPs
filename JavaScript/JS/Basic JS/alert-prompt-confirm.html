@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="alertExample()" >Alert Example</button>
+    <button onclick="promptExample()">Prompt example</button>
+    <button onclick="confirmExample()">Confirm Example</button>
+
+
+    <script>
+        function alertExample(){
+            alert("I am Just Testing.....")
+        }
+        function promptExample(){
+            let name=prompt("Enter your name");
+            alert(name)
+        }
+        function confirmExample(){
+            let status = confirm("Sure you are Human not a Bot?");
+            alert(status)
+        }
+    </script>
+</body>
+</html>

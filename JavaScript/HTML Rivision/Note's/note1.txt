@@ -86,3 +86,32 @@ Flex Child Prop
 Grid
 
 Grid:-
+
+Grid child element's:-
+
+1. grid-column:- it is define how many column an item occupies.
+2. grid-row:-it is define how many column an item occupies.
+3. grid-area:-
+4. justify-self
+5. align-self
+6. place-self
+
+
+Hover
+
+Hover:-
+
+
+
+Animation Property
+
+1. Transform
+2. Translate
+3. Transition
+
+Animation child Property
+
+1. Rotate
+2. Translate
+3. skew
+4. Scale

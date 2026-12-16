@@ -1,0 +1,9 @@
+JS is a high-lvl,interpriter programming language mainly used to make web pages interactive and Dynamic.
+HTML provide the structer,CSS provide the design, and js provide the 
+
+
+
+2. use-strict
+
+use-strict is a directive in JS that enables strict Mode.
+strict Mode help developer's write cleaner and safar js code by catching common programming.
