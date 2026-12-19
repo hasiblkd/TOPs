@@ -7,3 +7,87 @@ HTML provide the structer,CSS provide the design, and js provide the
 
 use-strict is a directive in JS that enables strict Mode.
 strict Mode help developer's write cleaner and safar js code by catching common programming.
+
+
+
+->Funcation Declaration vs Defination
+
+A Function Expression is created when the execution reaches it and is usable only from that moment.
+
+Once the execution flow passes to the right side of the assignment let sum = function… – here we go, the function is created and can be used (assigned, called, etc. ) from now on.
+
+Function Declarations are different.
+
+A Function Declaration can be called earlier than it is defined.
+
+For example, a global Function Declaration is visible in the whole script, no matter where it is.
+
+That’s due to internal algorithms. When JavaScript prepares to run the script, it first looks for global Function Declarations in it and creates the functions. We can think of it as an “initialization stage”.
+
+And after all Function Declarations are processed, the code is executed. So it has access to these functions.
+
+Arrow function
+
+-> DOM(Docment Object model) Manipulation
+
+DOM (Document Object Model) manipulation is the process of using JavaScript to dynamically read, add, update, or delete HTML elements, attributes, and CSS styles on a live webpage without refreshing it. [1] (https://www.codecademy.com/resources/docs/javascript/dom-manipulation), [2] (https://medium.com/@s35919223/mastering-dom-manipulation-in-javascript-from-basics-to-best-practices-577b55a1e2f2)
+When a browser loads an HTML document, it creates a tree-like representation of objects called the DOM, where every HTML tag, attribute, and piece of text is a node that JavaScript can access and modify. [1] (https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting), [2] (https://www.w3schools.com/js/js_htmldom.asp)
+
+1. Selecting Elements
+
+Before changing an element, you must grab a reference to it. Modern JavaScript relies primarily on CSS selector methods: [1] (https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting), [2] (https://medium.com/@s35919223/mastering-dom-manipulation-in-javascript-from-basics-to-best-practices-577b55a1e2f2)
+• document.querySelector('selector'). Returns the first element matching a CSS selector (e.g., #id, .class, div > p).
+• document.querySelectorAll('selector'). Returns a static NodeList of all matching elements, which you can loop over using .forEach().
+• document.getElementById('id'). A fast, traditional method for selecting a single element by its unique ID. [1] (https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events), [2] (https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting), [3] (https://www.codecademy.com/resources/docs/javascript/dom-manipulation), [4] (https://medium.com/@s35919223/mastering-dom-manipulation-in-javascript-from-basics-to-best-practices-577b55a1e2f2)
+javascript
+const title = document.querySelector('#main-title');
+const buttons = document.querySelectorAll('.btn');
+
+2. Changing Content & Attributes
+
+Once an element is selected, you can modify what it displays or how its HTML tags behave: [1] (https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting), [2] (https://www.codecademy.com/resources/docs/javascript/dom-manipulation)
+• element.textContent. Gets or sets plain text. Always prefer this over innerHTML for user-supplied text to prevent Cross-Site Scripting (XSS) security vulnerabilities.
+• element.innerHTML. Gets or sets raw HTML markup inside an element.
+• element.setAttribute() / getAttribute(). Updates or reads attributes like href, src, alt, or disabled. [1] (https://www.geeksforgeeks.org/javascript/how-to-manipulate-dom-elements-in-javascript/), [2] (https://www.youtube.com/watch?v=y17RuWkWdn8), [3] (https://www.youtube.com/watch?v=UEHRucKtrZ8), [4] (https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events), [5] (https://medium.com/@s35919223/mastering-dom-manipulation-in-javascript-from-basics-to-best-practices-577b55a1e2f2)
+javascript
+title.textContent = 'Welcome to the Site!';
+const link = document.querySelector('a');
+link.setAttribute('href', 'https://developer.mozilla.org');
+
+3. Modifying Styles & Classes
+
+You can change how an element looks directly or by toggling CSS classes: [1] (https://www.youtube.com/watch?v=BGkc6dKUZ84&t=2656), [2] (https://medium.com/@s35919223/mastering-dom-manipulation-in-javascript-from-basics-to-best-practices-577b55a1e2f2)
+• element.classList. The cleanest way to style elements dynamically using methods like .add(), .remove(), and .toggle().
+• element.style.property. Applies inline CSS directly using camelCase property names (e.g., backgroundColor instead of background-color). [1] (https://www.youtube.com/watch?v=UEHRucKtrZ8), [2] (https://medium.com/@s35919223/mastering-dom-manipulation-in-javascript-from-basics-to-best-practices-577b55a1e2f2), [3] (https://www.youtube.com/watch?v=BGkc6dKUZ84&t=2656)
+javascript
+title.classList.add('highlight');
+title.classList.toggle('dark-mode');
+title.style.fontSize = '2rem';
+
+4. Creating & Removing Elements
+
+You can build new nodes in memory and insert them into the live page, or delete existing ones: [1] (https://www.geeksforgeeks.org/javascript/how-to-manipulate-dom-elements-in-javascript/), [2] (https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events)
+• document.createElement('tag'). Creates a new HTML element in memory.
+• parent.append() / parent.appendChild(). Inserts the new element as the last child of a parent container (.append() also accepts plain strings and multiple nodes at once).
+• element.remove(). Deletes the element directly from the DOM. [1] (https://www.geeksforgeeks.org/javascript/how-to-manipulate-dom-elements-in-javascript/), [2] (https://www.youtube.com/watch?v=y17RuWkWdn8), [3] (https://www.codecademy.com/resources/docs/javascript/dom-manipulation), [4] (https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events)
+javascript
+const newItem = document.createElement('li');
+newItem.textContent = 'New Task';
+
+const list = document.querySelector('ul');
+list.append(newItem);
+
+// To remove an element later:
+newItem.remove();
+Use code with caution.
+
+5. Responding to Events
+
+DOM manipulation usually happens in response to user actions. Use addEventListener() to run a callback function when an event occurs: [1] (https://www.youtube.com/watch?v=5fb2aPlgoys&t=2269), [2] (https://www.youtube.com/watch?v=IWRS_AM2fiE&t=1568), [3] (https://www.codecademy.com/resources/docs/javascript/dom-manipulation), [4] (https://www.theodinproject.com/lessons/foundations-dom-manipulation-and-events)
+javascript
+const button = document.querySelector('#theme-btn');
+
+button.addEventListener('click', (event) => {
+  document.body.classList.toggle('dark-theme');
+  console.log('Clicked element:', event.target);
+});

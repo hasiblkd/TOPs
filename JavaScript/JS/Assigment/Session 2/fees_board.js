@@ -30,29 +30,46 @@ var fees=1800
 //Que-3
 
 
-var feeB;
-feeB=fees
-feeB=2500
+// var feeB;
+// feeB=fees
+// feeB=2500
 
-console.log("Fees is "+fees);
-console.log("After changing Fees value is",feeB);
-
-
-const stud1={name:"Hasib",fees:1800}
-
-const stud2=stud1
-
-stud2.fees=2300
-
-console.log("Student 1 Fees is",stud1.fees);
-console.log("Student 2 Fees is",stud2.fees);
+// console.log("Fees is "+fees);
+// console.log("After changing Fees value is",feeB);
 
 
-let feeStatues=1800
-console.log(typeof(feeStatues));
+// const stud1={name:"Hasib",fees:1800}
 
-feeStatues="1800"
-console.log(typeof(feeStatues));
+// const stud2=stud1
 
-feeStatues=false
-console.log(typeof(feeStatues));
+// stud2.fees=2300
+
+// console.log("Student 1 Fees is",stud1.fees);
+// console.log("Student 2 Fees is",stud2.fees);
+
+
+// let feeStatues=1800
+// console.log(typeof(feeStatues));
+
+// feeStatues="1800"
+// console.log(typeof(feeStatues));
+
+// feeStatues=false
+// console.log(typeof(feeStatues));
+
+
+
+
+//Que-3
+
+
+let fees_band_label=2000
+
+if (fees_band_label<1500){
+    console.log("It is Basic...");
+    
+}else if(fees_band_label>=1500 || fees_band_label<=2500){
+    console.log("It is Standerd...");
+}else if(fees_band_label>2500){
+    console.log("It is Premium...");
+}
