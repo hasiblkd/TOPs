@@ -91,3 +91,8 @@ button.addEventListener('click', (event) => {
   document.body.classList.toggle('dark-theme');
   console.log('Clicked element:', event.target);
 });
+
+
+
+
+Event Bubbling and Deligation
